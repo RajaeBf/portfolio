@@ -47,3 +47,30 @@
 .pfe-examples a:hover {color:var(--accent)}
 [id] {scroll-margin-top:16px}
 @media(max-width:680px){.pfe-panel{grid-template-columns:1fr}}
+
+/* Keep the navigation visible and leave room for it when following a section link. */
+:root {
+  scroll-padding-top: calc(42px + 44px);
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+}
+
+.top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
+
+@media (max-width: 760px) {
+  :root {
+    scroll-padding-top: calc(42px + 44px + 24px + 3em);
+  }
+}
